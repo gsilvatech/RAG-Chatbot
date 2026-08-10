@@ -1,0 +1,14 @@
+# Environment Variables
+.env 
+
+# Local Vector Database
+chroma_db/
+
+# Python Cache and Compiled Files
+__pycache__/
+.pyc 
+.pyo 
+
+# Virtual Environments
+venv/
+ambiente/

@@ -10,10 +10,15 @@ app = FastAPI(
     version="1.0.0"
 )
 
+origins = [
+    "http://localhost:3000",           
+    "rag-chatbot-mocha-omega.vercel.app",
+]
+
 # CORS Setup: Crucial for allowing Frontend to communicate with this Backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Replace "*" with frontend domain
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

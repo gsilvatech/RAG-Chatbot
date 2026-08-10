@@ -1,6 +1,19 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL 
-  ? `${process.env.NEXT_PUBLIC_API_URL}/api`
-  : "http://localhost:8000/api";
+const PRODUCTION_API_URL = "https://rag-chatbot-yhfb.onrender.com";
+
+function resolveApiBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/$/, "");
+
+  const baseUrl = (
+    configured ||
+    (process.env.NODE_ENV === "production"
+      ? PRODUCTION_API_URL
+      : "http://localhost:8000")
+  ).replace("rag-chatbot-vhfb.onrender.com", "rag-chatbot-yhfb.onrender.com");
+
+  return `${baseUrl}/api`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 export const ragApi = {
   // Hits Pipeline 1 route (Upload)

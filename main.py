@@ -11,8 +11,8 @@ app = FastAPI(
 )
 
 origins = [
-    "http://localhost:3000",           
-    "https://rag-chatbot-mocha-omega.vercel.app/",
+    "http://localhost:3000",
+    "https://rag-chatbot-mocha-omega.vercel.app",
 ]
 
 # CORS Setup: Crucial for allowing Frontend to communicate with this Backend

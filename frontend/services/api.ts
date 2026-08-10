@@ -1,0 +1,35 @@
+const API_BASE_URL = "http://localhost:8000/api";
+
+export const ragApi = {
+  // Hits Pipeline 1 route (Upload)
+  uploadDocument: async (file: File) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch(`${API_BASE_URL}/documents/upload`, {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to upload the document.");
+    }
+    return response.json();
+  },
+
+  // Hits Pipeline 2 route (Chat)
+  sendMessage: async (question: string) => {
+    const response = await fetch(`${API_BASE_URL}/chat/send_message`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ question }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch AI response.");
+    }
+    return response.json();
+  },
+};

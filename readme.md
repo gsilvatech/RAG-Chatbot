@@ -61,12 +61,12 @@ The project follows a clean architecture pattern, separating routing, business l
 
 ## 🚀 Getting Started (Running Locally)
 
-Follow these steps to test and run the API on your own machine.
+To run this full-stack application on your machine, you will need to start both the backend and the frontend in separate terminal windows.
 
 ### 1. Prerequisites
-
-- Python 3.10+ installed.
-- A free Google Gemini API Key (get it at [Google AI Studio](https://aistudio.google.com/)).
+*   Python 3.10+ installed.
+*   Node.js (v18+) and npm installed.
+*   A free Google Gemini API Key (get it at [Google AI Studio](https://aistudio.google.com/)).
 
 ### 2. Clone the Repository
 

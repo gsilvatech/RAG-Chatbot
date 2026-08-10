@@ -112,7 +112,7 @@ npm run dev
 ## 💻 How to Use the Application
 
 1. Open your browser and navigate to **`http://localhost:3000`**.
-2. **Knowledge Base:** Use the sidebar to attach a PDF document and click "Upload Document". Wait for the success confirmation.
+2. **Knowledge Base:** Use the sidebar to attach a PDF document and click "Add to Memory". Wait for the success confirmation.
 3. **Chat:** Type your questions in the main chat area. The AI will analyze the document and provide accurate answers based strictly on the uploaded content.
 
 ---

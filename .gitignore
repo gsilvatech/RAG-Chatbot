@@ -1,14 +1,16 @@
 # Local Vector Database
 chroma_db/
+chroma_db
 
 # Python Cache and Compiled Files
 __pycache__/
-.pyc 
-.pyo 
+*.pyc 
+*.pyo 
 
 # Virtual Environments
 venv/
 ambiente/
+.venv/
 
 # dependencies
 **/node_modules

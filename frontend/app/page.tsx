@@ -53,6 +53,24 @@ export default function Home() {
     }
   };
 
+  const handleReset = async () => {
+    if (
+      !confirm(
+        "This will clear all documents and start a fresh chat. Continue?",
+      )
+    )
+      return;
+
+    setUploadedFiles([]);
+    setFileToUpload(null);
+    setMessages([
+      {
+        role: "ai",
+        content: "Memory cleared! Upload a new PDF to start over.",
+      },
+    ]);
+  };
+
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
@@ -150,6 +168,12 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <button
+                onClick={handleReset}
+                className="w-full mt-3 text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 cursor-pointer font-semibold py-2 px-3 rounded-md transition-colors"
+              >
+                New Chat
+              </button>
             </div>
           )}
         </div>

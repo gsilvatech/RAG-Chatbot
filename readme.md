@@ -9,6 +9,15 @@
 
 A robust, scalable, and locally-hosted Full-Stack application for a Retrieval-Augmented Generation (RAG) Chatbot. This project allows users to upload PDF documents and ask questions about their content through a clean, responsive web interface. The system leverages **Google's Gemini API** for both embeddings and response generation, while utilizing **ChromaDB** as a local vector database for fast, offline similarity search.
 
+## 🚀 Live Demo
+
+You can access the live application and API documentation through the links below:
+
+- **Frontend App (Vercel):** [https://rag-chatbot-mocha-omega.vercel.app/](https://rag-chatbot-mocha-omega.vercel.app/)
+- **Backend API Docs (Render):** [https://rag-chatbot-yhfb.onrender.com/docs](https://rag-chatbot-yhfb.onrender.com/docs)
+
+> **⚠️ Note on Performance:** This project is hosted on free-tier services. If the backend has been inactive, it might experience a short "cold start" (taking up to 30s to respond the first time). Once awake, it runs smoothly!
+
 ---
 
 ## 📖 What is a RAG Chatbot?
@@ -52,12 +61,12 @@ The project follows a decoupled Monorepo pattern, separating the frontend UI, ba
 
 ### 🧩 Core Services Breakdown
 
-*   **`RagService` (The Orchestrator):** Manages the two main pipelines. Pipeline 1 (Ingestion) reads the PDF, splits it into chunks, generates embeddings, and saves them to the Vector DB. Pipeline 2 (Query) embeds the user question, searches the Vector DB, and generates a grounded answer via the LLM.
-*   **`ChunkService`:** Ensures documents are broken down into manageable pieces (`chunk_size`) with a defined `chunk_overlap` to maintain contextual continuity between paragraphs.
-*   **`EmbeddingService`:** Uses `gemini-embedding-001` to convert text chunks into numerical representations (vectors).
-*   **`LLMService`:** Uses `gemini-3.1-flash-lite` with a strict system prompt to ensure the AI only answers based on the retrieved context.
-*   **`VectorService`:** Implements a persistent local **ChromaDB** database using Cosine Similarity to find the most relevant chunks for a given query.
-*   **`Exception Handlers`:** Custom middleware to catch internal errors (like API failures) and return graceful `502 Bad Gateway` or `500 Internal Server Error` JSON responses.
+- **`RagService` (The Orchestrator):** Manages the two main pipelines. Pipeline 1 (Ingestion) reads the PDF, splits it into chunks, generates embeddings, and saves them to the Vector DB. Pipeline 2 (Query) embeds the user question, searches the Vector DB, and generates a grounded answer via the LLM.
+- **`ChunkService`:** Ensures documents are broken down into manageable pieces (`chunk_size`) with a defined `chunk_overlap` to maintain contextual continuity between paragraphs.
+- **`EmbeddingService`:** Uses `gemini-embedding-001` to convert text chunks into numerical representations (vectors).
+- **`LLMService`:** Uses `gemini-3.1-flash-lite` with a strict system prompt to ensure the AI only answers based on the retrieved context.
+- **`VectorService`:** Implements a persistent local **ChromaDB** database using Cosine Similarity to find the most relevant chunks for a given query.
+- **`Exception Handlers`:** Custom middleware to catch internal errors (like API failures) and return graceful `502 Bad Gateway` or `500 Internal Server Error` JSON responses.
 
 ---
 
@@ -66,17 +75,20 @@ The project follows a decoupled Monorepo pattern, separating the frontend UI, ba
 To run this full-stack application on your machine, you will need to start both the backend and the frontend in separate terminal windows.
 
 ### 1. Prerequisites
-*   Python 3.10+ installed.
-*   Node.js (v18+) and npm installed.
-*   A free Google Gemini API Key (get it at [Google AI Studio](https://aistudio.google.com/)).
+
+- Python 3.10+ installed.
+- Node.js (v18+) and npm installed.
+- A free Google Gemini API Key (get it at [Google AI Studio](https://aistudio.google.com/)).
 
 ### 2. Clone the Repository
+
 ```bash
 git clone https://github.com/your-username/your-repo-name.git
 cd your-repo-name
 ```
 
 ### 3. Setup the Backend (Terminal 1)
+
 ```bash
 # Create and activate virtual environment
 python -m venv venv
@@ -92,9 +104,11 @@ pip install fastapi uvicorn pydantic pydantic-settings google-generativeai pypdf
 # Start the Server
 uvicorn main:app --reload
 ```
-*The backend API will run at `[http://127.0.0.1:8000](http://127.0.0.1:8000)`*
+
+_The backend API will run at `[http://127.0.0.1:8000](http://127.0.0.1:8000)`_
 
 ### 4. Setup the Frontend (Terminal 2)
+
 ```bash
 # Open a new terminal and navigate to the frontend folder
 cd frontend
@@ -105,7 +119,8 @@ npm install
 # Start the Next.js development server
 npm run dev
 ```
-*The frontend UI will run at `http://localhost:3000`*
+
+_The frontend UI will run at `http://localhost:3000`_
 
 ---
 
@@ -132,6 +147,7 @@ FastAPI automatically generates an interactive documentation page if you want to
 - [x] Build robust RAG Backend architecture.
 - [x] Implement local vector storage for zero-latency lookups.
 - [x] Build an interactive, premium Web Interface (Frontend) using Next.js and Tailwind CSS.
+- [x] Put the project online.
 
 ---
 
